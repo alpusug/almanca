@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Almanca yolculuğu</title>
+<meta name="claude:search" content="Almanca A1 kelime oyunu ve testi. beş şıklı 20 soruda Türkçe-Almanca çeviri, ülkeler, tanışma cümleleri, sayılar, toplama, boşluk doldurma, diyalog ve doğru yazılış sorulur; her soru 5, toplam 100 puandır. Doğru ve yanlış cevapta ses çalar. Akşam manzarasında krem rengi şehir tabelası ve ilerledikçe Berlin'e giden bir araba vardır. German vocabulary quiz game for Turkish speakers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:dark;--bg:#1e303a;--ink:#f4eee4;--paper:#f1e9db;--dark:#1b2a32;--panel:#2b424e;--opt:#35535f;--act:#b4513a;--acth:#c65f46;--ok:#2c7455;--no:#9c3535;
+--sun:#f3d3b0;--far:#7d6f78;--city:#4a5964;--cityd:#3d4b56;--h1:#33474a;--h2:#293b3f;--tree:#1c2b30;--lit:#f0c793;--road:#182228}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Barlow,"DIN Alternate",Arial,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:flex;flex-direction:column}
+main{width:100%;max-width:800px;margin:0 auto;padding:18px 16px 24px;flex:none}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* sarı şehir tabelası */
+.sign{position:relative;background:var(--paper);color:var(--dark);border-radius:14px;padding:26px 22px;text-align:center;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 7px var(--dark),0 6px 0 #0003}
+.sign h1,.sign h2{font:700 clamp(32px,7vw,52px)/1.08 "Barlow Semi Condensed",Barlow,Arial,sans-serif;text-wrap:balance;overflow-wrap:break-word}
+.sign h2{font-size:clamp(30px,6vw,46px);outline:0}
+.sign p{font-weight:600;font-size:18px}
+.sign p+h2{margin-top:6px}.sign h1+p{margin-top:8px}
+#q .sign{min-height:158px;display:flex;flex-direction:column;justify-content:center}
+/* mavi otoban tabelaları */
+.blue{background:var(--opt);color:#fff;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff3d,0 4px 0 #0003;padding:12px 18px;font-weight:600}
+.blue:hover:not(:disabled){background:#426674}
+.go{display:block;width:100%;font-size:21px;font-weight:700;min-height:60px;margin-top:20px;background:var(--act);color:#fff;border:0;border-radius:10px;box-shadow:0 4px 0 #0004}
+.go:hover{background:var(--acth)}
+.note{margin-top:14px;font-size:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.bar button{background:none;border:0;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0 4px;min-width:44px}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+#opts button{display:flex;align-items:center;gap:12px;text-align:left;font-size:19px;line-height:1.25;min-height:62px;width:100%}
+#opts button:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+#hint{margin-top:8px}
+#opts i{flex:none;font-style:normal;font-weight:700;width:30px;height:30px;border-radius:6px;background:var(--paper);color:var(--dark);display:grid;place-items:center}
+#opts button:disabled{cursor:default;opacity:1;color:#fff}
+#opts .dim{background:#2a3f49;color:#c6cfd2}
+#opts .ok{background:var(--ok)}#opts .ok i{color:var(--ok)}
+#opts .no{background:var(--no)}#opts .no i{color:var(--no)}
+#fb{min-height:76px;margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+#msg{flex:1 1 230px;font-weight:600}
+#msg b{display:block;font-size:20px;line-height:1.25}
+#next{background:var(--act);color:#fff;border:0;border-radius:10px;font-weight:700;font-size:19px;padding:10px 26px;min-height:54px;box-shadow:0 4px 0 #0004}
+#next:hover{background:var(--acth)}
+#say{background:var(--panel);border:0;border-radius:10px;padding:10px 18px;font-weight:600;box-shadow:0 4px 0 #0002}
+#score{font:700 clamp(64px,15vw,112px)/1 "Barlow Semi Condensed",Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}.acts .go{margin:0}.acts .blue{font-size:19px;min-height:60px}
+#rev{margin-top:24px;background:var(--panel);border-radius:14px;padding:18px 20px}
+#rev h3{margin:0 0 6px;font-size:21px}
+#rev li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;padding:10px 0;border-top:1px solid #8886}
+#rev ul{list-style:none;margin:0;padding:0}#rev li b{font-size:18px}#rev small{grid-column:1/-1;font-size:15px}
+/* manzara */
+#scene{position:relative;background:linear-gradient(var(--bg),#6d6470 45%,#c99a84 85%);flex:1 0 190px;min-height:190px;overflow:hidden}
+#scene>svg{position:absolute;bottom:0;height:100%;max-height:340px}.hill{left:0;width:100%}.town{width:max(100%,640px);left:50%;transform:translateX(-50%)}
+#road{position:absolute;left:0;right:0;bottom:0;height:62px;background:var(--road);border-top:3px solid #a9a39b}
+#road::after{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:repeating-linear-gradient(90deg,#cfc8bc 0 34px,#0000 34px 62px)}
+#car{position:absolute;bottom:20px;left:12px;width:112px;transition:left .9s cubic-bezier(.4,0,.2,1)}
+#car svg{display:block;width:100%}
+#goal{position:absolute;right:14px;bottom:57px;width:92px;text-align:center;font:700 20px/1 "Barlow Semi Condensed",Arial,sans-serif;color:var(--dark)}
+#goal b{display:block;background:var(--paper);border-radius:6px;padding:10px 0;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px var(--dark)}
+#goal::after{content:"";display:block;height:34px;margin:0 16px;border:solid #8b949c;border-width:0 5px}
+.moving .w{animation:r .45s linear 2}.w{transform-box:fill-box;transform-origin:center}
+@keyframes r{to{transform:rotate(360deg)}}
+@media(max-width:520px){.bar{font-size:16px;gap:8px}main{padding-top:12px}#opts{grid-template-columns:minmax(0,1fr);gap:10px}#opts button,#opts button:last-child:nth-child(odd){min-height:56px;width:100%}#q .sign{min-height:124px;padding:20px 18px}#car{width:92px}#next{flex:1 0 auto}}
+@media(prefers-reduced-motion:reduce){#car{transition:none}.moving .w{animation:none}}
+</style></head><body><div id="app">
+<main>
+<section id="home">
+  <div class="sign"><h1>Almanca yolculuğu</h1><p>A1, 9. sınıf 1. ünite: kendini tanıtma</p><p>20 soru, her soru 5 puan</p></div>
+  <button class="go" id="start">Yola çık</button>
+  <p class="note" id="best"></p>
+</section>
+<section id="q" hidden>
+  <div class="bar"><span id="no"></span><span id="pts"></span><button id="snd"></button><button id="quit">Çık</button></div>
+  <div class="sign"><p id="ask"></p><h2 id="word" tabindex="-1"></h2><p id="hint"></p></div>
+  <div id="opts"></div>
+  <div id="fb"><p id="msg" aria-live="polite"></p><button id="say" hidden>Dinle</button><button id="next" hidden>Devam</button></div>
+</section>
+<section id="end" hidden>
+  <div class="sign"><h2 id="verdict" lang="de" tabindex="-1"></h2><div id="score"></div><p id="sum"></p></div>
+  <div class="acts"><button class="go" id="again">Yeni sınav</button><button class="blue" id="retry">Yanlışları tekrar çöz</button><button class="blue" id="toHome">Başa dön</button></div>
+  <div id="rev"><h3>Bunlara bir daha bak</h3><ul></ul></div>
+</section>
+</main>
+<div id="scene" aria-hidden="true">
+<svg class="town" viewBox="0 110 1200 310" preserveAspectRatio="xMidYMax meet">
+  <circle cx="945" cy="160" r="36" fill="var(--sun)"/>
+</svg>
+<svg class="hill" viewBox="0 110 1200 310" preserveAspectRatio="none">
+  <path d="M0 260Q150 170 330 235T640 215T930 225T1200 190V420H0Z" fill="var(--far)"/>
+</svg>
+<svg class="town" viewBox="0 110 1200 310" preserveAspectRatio="xMidYMax meet">  <g fill="var(--city)">
+    <!-- Köln Katedrali -->
+    <path d="M330 340V205l6-14 14-66 14 66 6 14v32h12v-32l6-14 14-66 14 66 6 14v135Z"/><path d="M422 340v-88l16-20h70l14 20v88Z"/>
+    <!-- Televizyon kulesi -->
+    <g transform="translate(140 68) scale(.8)"><path d="M688 340l8-190h8l8 190Z"/><circle cx="700" cy="142" r="21"/><path d="M698 60h4l3 62h-10Z"/></g>
+    <!-- Brandenburg Kapısı -->
+    <path d="M770 254h176v20H770ZM790 238h136v16H790ZM780 274h14v66h-14zM808 274h14v66h-14zM836 274h14v66h-14zM866 274h14v66h-14zM894 274h14v66h-14zM922 274h14v66h-14z"/>
+    <path d="M836 238v-14h10l4-12 8 8 8-10 6 14h12v14Z"/>
+    <path d="M560 340v-70l26-26 26 26v70ZM616 340v-52l22-22 22 22v52Z"/>
+  </g>
+  <g fill="var(--cityd)"><path d="M356 340V125l8 66 6 14v135ZM408 340V125l8 66 6 14v135ZM586 340V244l26 26v70ZM638 340v-74l22 22v52Z"/></g>
+  <g fill="var(--lit)"><path d="M684 180h32v4h-32zM568 284h10v14h-10zM594 284h10v14h-10zM624 300h9v12h-9zM346 225h8v30h-8zM398 225h8v30h-8zM446 268h8v26h-8zM468 268h8v26h-8zM490 268h8v26h-8z"/></g>
+</svg>
+<svg class="hill" viewBox="0 110 1200 310" preserveAspectRatio="none">
+  <path d="M0 330Q200 262 430 322T860 318T1200 288V420H0Z" fill="var(--h1)"/>
+  <path d="M0 372Q260 316 560 358T1200 340V420H0Z" fill="var(--h2)"/>
+</svg>
+<svg class="town" viewBox="0 110 1200 310" preserveAspectRatio="xMidYMax meet">
+  <g fill="var(--tree)"><path d="M118 352q-22-8-18-32 3-34 22-46 19 12 22 46 4 24-18 32v14h-8ZM240 350q-18-6-15-26 3-28 18-38 15 10 18 38 3 20-15 26v12h-6ZM528 356q-16-6-13-24 2-24 16-34 14 10 16 34 3 18-13 24v10h-6ZM1010 344q-22-8-18-32 3-34 22-46 19 12 22 46 4 24-18 32v14h-8Z"/></g>
+</svg>
+<div id="goal"><b>Berlin</b></div>
+<div id="road"></div>
+<div id="car"><svg viewBox="0 0 140 72"><ellipse cx="70" cy="66" rx="64" ry="5" fill="#0005"/>
+<path d="M6 50q-2-20 20-23Q38 6 68 6q30 0 41 22 24 2 26 22 0 6-6 6H12q-6 0-6-6Z" fill="#a8423a"/>
+<path d="M6 50q0-5 2-9 60 8 126 1 1 4 1 8 0 6-6 6H12q-6 0-6-6Z" fill="#7f2f2b"/>
+<path d="M36 28q9-15 27-16v16ZM69 12q22 0 31 16H69Z" fill="#d5dfe0"/><path d="M69 12q8 0 14 3L73 28h-4Z" fill="#fff9"/>
+<path d="M29 25Q40 9 68 8q10 0 18 3" fill="none" stroke="#d98074" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M66 30v20M74 34h9" stroke="#5e211e" stroke-width="2" stroke-linecap="round"/><circle cx="127" cy="37" r="5" fill="#fff3b0"/><rect x="4" y="50" width="132" height="4" rx="2" fill="#dfe5ea"/>
+<g class="w"><circle cx="33" cy="55" r="13" fill="#1b1e22"/><circle cx="33" cy="55" r="6.5" fill="#dfe5ea"/><path d="M33 49v12M27 55h12" stroke="#7b858e" stroke-width="2"/></g>
+<g class="w"><circle cx="107" cy="55" r="13" fill="#1b1e22"/><circle cx="107" cy="55" r="6.5" fill="#dfe5ea"/><path d="M107 49v12M101 55h12" stroke="#7b858e" stroke-width="2"/></g></svg></div>
+</div>
+</div>
+<script>
+{
+/* ---------- Soru bankası: [Almanca, Türkçe, aynı anlama gelenler için ortak anahtar] ---------- */
+const BANK = {
+  selam: [
+    ['Hallo!','Merhaba!'],['Guten Morgen!','Günaydın!'],['Guten Tag!','İyi günler!'],['Guten Abend!','İyi akşamlar!'],
+    ['Gute Nacht!','İyi geceler!'],['Tschüs!','Hoşça kal!','bye'],['Auf Wiedersehen!','Görüşmek üzere!','bye'],
+    ['Danke!','Teşekkürler!'],['Bitte!','Lütfen! / Rica ederim!'],['Wie bitte?','Efendim? (Anlamadım)'],
+    ['Wie geht es dir?','Nasılsın?'],['Es geht mir gut.','İyiyim.'],['Es geht so.','Şöyle böyle.']],
+  soru: [
+    ['Wie heißt du?','Adın ne?'],['Wie alt bist du?','Kaç yaşındasın?'],['Wo wohnst du?','Nerede yaşıyorsun?'],
+    ['Woher kommst du?','Nerelisin?'],['Wie ist deine Telefonnummer?','Telefon numaran ne?'],['Wie ist deine Adresse?','Adresin ne?'],
+    ['Wer ist das?','Bu kim?'],['Wer bist du?','Sen kimsin?'],['Was sprichst du?','Hangi dilleri konuşuyorsun?'],
+    ['Sprichst du Deutsch?','Almanca konuşuyor musun?'],['Kommst du aus der Türkei?','Türkiye\'den mi geliyorsun?'],
+    ['Wie heißen Sie?','Adınız ne?'],['Wo wohnen Sie?','Nerede yaşıyorsunuz?']],
+  ulke: [
+    ['Deutschland','Almanya'],['die Türkei','Türkiye'],['Österreich','Avusturya'],['die Schweiz','İsviçre'],['Frankreich','Fransa'],
+    ['Italien','İtalya'],['Spanien','İspanya'],['England','İngiltere'],['Russland','Rusya'],['Griechenland','Yunanistan'],
+    ['Polen','Polonya'],['die Niederlande','Hollanda']],
+  dil: [
+    ['Deutsch','Almanca'],['Türkisch','Türkçe'],['Englisch','İngilizce'],['Französisch','Fransızca'],['Spanisch','İspanyolca'],
+    ['Italienisch','İtalyanca'],['Russisch','Rusça'],['Griechisch','Yunanca']],
+  millet: [
+    ['der Türke','Türk (erkek)'],['die Türkin','Türk (kadın)'],['der Deutsche','Alman (erkek)'],['die Deutsche','Alman (kadın)'],
+    ['der Engländer','İngiliz (erkek)'],['die Engländerin','İngiliz (kadın)'],['der Italiener','İtalyan (erkek)'],['die Spanierin','İspanyol (kadın)']],
+  kelime: [
+    ['der Vorname','ad'],['der Familienname','soyadı'],['das Alter','yaş'],['der Wohnort','yaşanılan yer'],['das Heimatland','memleket (ülke)'],
+    ['die Telefonnummer','telefon numarası'],['die Adresse','adres'],['die Stadt','şehir'],['die Straße','cadde / sokak'],['die Sprache','dil (konuşulan)'],
+    ['heißen','adı olmak'],['wohnen','yaşamak, oturmak'],['kommen','gelmek'],['sprechen','konuşmak'],['lernen','öğrenmek'],['buchstabieren','harf harf söylemek'],['wer?','kim?'],['wo?','nerede?'],['woher?','nereden?'],['wie?','nasıl?'],['was?','ne?']]
+};
+/* Boşluk doldurma: [cümle, doğru, dört yanlış, Türkçesi (ipucu olarak görünür)] */
+const GAPS = [
+  ['Ich ___ aus der Türkei.','komme','kommst wohne heiße spreche','Türkiye\'den geliyorum.'],
+  ['Ich ___ in Ankara.','wohne','wohnst wohnt komme heiße','Ankara\'da yaşıyorum.'],
+  ['Ich ___ Elif.','heiße','heißt wohne komme bist','Benim adım Elif.'],
+  ['Ich ___ fünfzehn Jahre alt.','bin','bist ist habe heiße','15 yaşındayım.'],
+  ['Ich bin vierzehn ___ alt.','Jahre','Jahr Alter Zahl Name','14 yaşındayım.'],
+  ['Wie ___ du?','heißt','heiße heißen bin ist','Adın ne?'],
+  ['Wie alt ___ du?','bist','bin ist sind heißt','Kaç yaşındasın?'],
+  ['Wo ___ du?','wohnst','wohne wohnt heißt kommst','Nerede yaşıyorsun?'],
+  ['Woher ___ du?','kommst','komme kommt wohnst heißt','Nerelisin?'],
+  ['___ heißt du?','Wie','Wer Wo Woher Was','Adın ne?'],
+  ['___ wohnst du?','Wo','Wer Woher Was Wie','Nerede yaşıyorsun?'],
+  ['___ kommst du?','Woher','Wo Wer Was Wie','Nerelisin?'],
+  ['___ ist das?','Wer','Wo Woher Wie Was','Bu kim?'],
+  ['Wie ist ___ Telefonnummer?','deine','dein du dich ich','Telefon numaran ne?'],
+  ['Mein ___ ist Can.','Name','Alter Adresse Stadt Sprache','Benim adım Can.'],
+  ['Ich komme ___ Deutschland.','aus','in an wo und','Almanya\'dan geliyorum.'],
+  ['Ich wohne ___ Berlin.','in','aus wo ist und','Berlin\'de yaşıyorum.'],
+  ['Ich ___ Deutsch und Türkisch.','spreche','sprichst spricht heiße wohne','Almanca ve Türkçe konuşuyorum.'],
+  ['___ du Deutsch?','Sprichst','Spreche Spricht Heißt Wohnst','Almanca konuşuyor musun?'],
+  ['Das ___ Lena.','ist','bin bist sind wohne','Bu Lena.'],
+  ['Wie ___ es dir?','geht','gehst gehe kommt wohnt','Nasılsın?'],
+  ['Es geht ___ gut.','mir','ich mich du mein','İyiyim.'],
+  ['Guten ___!','Morgen','Abend Tag Nacht Tschüs','Günaydın!'],
+  ['Gute ___!','Nacht','Morgen Abend Tag Hallo','İyi geceler!']
+].map(([q, a, w, tr]) => ({ key: 'gap' + q, gap: 1, q, a, w: w.split(' '), de: q.replace('___', a), tr }));
+/* Diyalog: [söylenen, uygun cevap, Türkçesi, etiketler]. Etiketi ortak olan cevaplar birbirine yanlış şık olmaz. */
+const TALKS = [
+  ['Wie geht es dir?','Danke, gut!','Nasılsın? Teşekkürler, iyiyim!','geht'],
+  ['Wie heißt du?','Ich heiße Elif.','Adın ne? Benim adım Elif.','name'],
+  ['Wie ist dein Name?','Mein Name ist Can.','İsmin ne? İsmim Can.','name'],
+  ['Hallo, ich bin Can. Und du?','Ich bin Lena.','Merhaba, ben Can. Ya sen? Ben Lena.','name geht wer kommen alt bye'],
+  ['Wie alt bist du?','Ich bin fünfzehn Jahre alt.','Kaç yaşındasın? 15 yaşındayım.','alt'],
+  ['Wo wohnst du?','Ich wohne in Ankara.','Nerede yaşıyorsun? Ankara\'da yaşıyorum.','wo'],
+  ['Woher kommst du?','Ich komme aus der Türkei.','Nerelisin? Türkiye\'den geliyorum.','kommen'],
+  ['Kommst du aus Deutschland?','Nein, aus Österreich.','Almanya\'dan mı geliyorsun? Hayır, Avusturya\'dan.','kommen ja'],
+  ['Wie ist deine Telefonnummer?','Meine Nummer ist 45 67 89.','Telefon numaran ne? Numaram 45 67 89.','tel'],
+  ['Wie ist deine Adresse?','Gartenstraße 12, Berlin.','Adresin ne? Gartenstraße 12, Berlin.','wo'],
+  ['Was sprichst du?','Ich spreche Deutsch und Türkisch.','Hangi dilleri konuşuyorsun? Almanca ve Türkçe konuşuyorum.','dil'],
+  ['Sprichst du Deutsch?','Ja, ein bisschen.','Almanca konuşuyor musun? Evet, biraz.','dil ja'],
+  ['Wer ist das?','Das ist Lena.','Bu kim? Bu Lena.','wer'],
+  ['Danke!','Bitte!','Teşekkürler! Rica ederim!','bye'],
+  ['Tschüs!','Auf Wiedersehen!','Hoşça kal! Görüşmek üzere!','bye']
+].map(([q, a, tr, t]) => ({ key: 'talk' + q, talk: 1, q, a, de: q + ' ' + a, tr, tags: t.split(' ') }));
+/* Doğru yazılış: [doğrusu, Türkçesi, dört yanlış yazılış]. Dikkat: Tschüss, Strasse, dreissig de geçerli yazılışlar, yanlış şık yapma. */
+const SPELL = [
+  ['Deutschland','Almanya','Deutchland,Doitschland,Deutschlant,Deuschland'],
+  ['Österreich','Avusturya','Österreih,Östereich,Osterreich,Österraich'],
+  ['Frankreich','Fransa','Frankraich,Frankreih,Frenkreich,Franckreich'],
+  ['Griechenland','Yunanistan','Grichenland,Griechenlant,Greichenland,Griehenland'],
+  ['die Schweiz','İsviçre','die Schweitz,die Schwaiz,die Sweiz,die Schwiez'],
+  ['die Türkei','Türkiye','die Turkei,die Türkai,die Türkey,die Türkie'],
+  ['Englisch','İngilizce','Englich,English,Änglisch,Engelisch'],
+  ['Französisch','Fransızca','Franzosisch,Französich,Franzözisch,Fransösisch'],
+  ['Türkisch','Türkçe','Turkisch,Türkich,Türkish,Türckisch'],
+  ['Tschüs!','Hoşça kal!','Tschus!,Tchüs!,Schüs!,Tschüz!'],
+  ['Guten Morgen!','Günaydın!','Gutten Morgen!,Guten Morgän!,Guten Morgan!,Gutan Morgen!'],
+  ['Auf Wiedersehen!','Görüşmek üzere!','Auf Widersehen!,Auf Wiedersen!,Auf Wiederzehen!,Auf Wiedershen!'],
+  ['fünfzehn','15','funfzehn,fünfzen,fünfzhen,fünvzehn'],
+  ['sechzehn','16','sechszehn,sechzen,sekzehn,sechzhen'],
+  ['siebzehn','17','siepzehn,siebzen,siebzhen,seibzehn'],
+  ['zwanzig','20','zwanzich,zwantig,zwanzieg,swanzig'],
+  ['dreißig','30','dreizig,draißig,dreißich,drießig'],
+  ['heißen','adı olmak','haißen,heizen,heißn,heihßen'],
+  ['wohnen','yaşamak, oturmak','wonen,vohnen,whonen,wohnnen'],
+  ['sprechen','konuşmak','schprechen,sprehen,spreschen,sprechn'],
+  ['die Straße','cadde / sokak','die Strase,die Schtraße,die Straßse,die Strahße'],
+  ['die Sprache','dil (konuşulan)','die Schprache,die Sprahe,die Sprashe,die Spracke'],
+  ['die Adresse','adres','die Adrese,die Addresse,die Adresee,die Atresse'],
+  ['der Vorname','ad','der Forname,der Vornahme,der Vorneme,der Worname']
+].map(([de, tr, w]) => ({ key: 'spell' + de, spell: 1, de, tr, w: w.split(',') }));
+const GAP = 5, TALK = 4, WRITE = 4; // 20 sorunun kaçı boşluk doldurma, diyalog, doğru yazılış
+const VERBS = /^(heißen|wohnen|kommen|sprechen|lernen|buchstabieren)$/;
+const kind = w => w.endsWith('?') ? 'w' : VERBS.test(w) ? 'v' : 'n';
+/* [Almanca "in/aus" hali, Türkçe -de, Türkçe -den] */
+const PLACES = [
+  ['Berlin','Berlin','Berlin\'de','Berlin\'den'],['Köln','Köln','Köln\'de','Köln\'den'],['München','München','Münih\'te','Münih\'ten'],
+  ['Ankara','Ankara','Ankara\'da','Ankara\'dan'],['Istanbul','Istanbul','İstanbul\'da','İstanbul\'dan'],['Izmir','Izmir','İzmir\'de','İzmir\'den'],
+  ['Deutschland','Deutschland','Almanya\'da','Almanya\'dan'],['der Türkei','der Türkei','Türkiye\'de','Türkiye\'den'],['Österreich','Österreich','Avusturya\'da','Avusturya\'dan']];
+const ONE = ['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'];
+const TEN = ['','','zwanzig','dreißig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig'];
+const num = n => n < 20 ? ONE[n] : (n % 10 ? (n % 10 === 1 ? 'ein' : ONE[n % 10]) + 'und' : '') + TEN[n / 10 | 0];
+
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* Yakın ve birbirinden farklı dört yanlış sayı */
+const near = (n, lo, hi) => {
+  const c = [n - 1, n + 1, n - 2, n + 2, n + 10, n - 10, n + 3, n - 3].filter(x => x >= lo && x <= hi);
+  return shuffle(c).slice(0, 4);
+};
+/* Her üretici: {key, de, tr, wrong:[[de,tr]×4], sum?} listesi verir */
+const fromBank = g => BANK[g].map(e => ({ key: g + e[0], de: e[0], tr: e[1],
+  wrong: shuffle(BANK[g].filter(o => o !== e && (!e[2] || o[2] !== e[2]) && (g !== 'kelime' || kind(o[0]) === kind(e[0])))).slice(0, 4) }));
+const makers = {
+  selam: () => fromBank('selam'),
+  soru: () => fromBank('soru'),
+  ulke: () => fromBank('ulke'),
+  dilmillet: () => [...fromBank('dil'), ...fromBank('millet')],
+  kelime: () => fromBank('kelime'),
+  cumle: () => {
+    const age = shuffle([12,13,14,15,16,17,18]).slice(0, 3).map(n => ({ key: 'age' + n, de: `Ich bin ${num(n)} Jahre alt.`, tr: `${n} yaşındayım.`,
+      wrong: near(n, 11, 20).map(x => [`Ich bin ${num(x)} Jahre alt.`, `${x} yaşındayım.`]) }));
+    const live = p => [`Ich wohne in ${p[0]}.`, `${p[2]} yaşıyorum.`], from = p => [`Ich komme aus ${p[1]}.`, `${p[3]} geliyorum.`];
+    const ps = shuffle(PLACES), pl = ps.map((p, i) => {
+      const o = ps[(i + 1) % ps.length], o2 = ps[(i + 2) % ps.length], a = i % 2 ? live : from, b = i % 2 ? from : live, [de, tr] = a(p);
+      return { key: 'pl' + i, de, tr, wrong: [b(p), a(o), b(o), a(o2)] };
+    });
+    return [age[0], pl[0], pl[1], age[1], pl[2], pl[3]];
+  },
+  sayi: () => [...shuffle([...Array(21).keys()]).slice(0, 4), ...shuffle([...Array(79).keys()]).slice(0, 4).map(x => x + 21)]
+    .map(n => ({ key: 's' + n, de: num(n), tr: String(n), wrong: near(n, 0, 99).map(x => [num(x), String(x)]) })),
+  toplama: () => {
+    const seen = {}, out = [];
+    while (out.length < 8) {
+      const big = out.length % 3 === 2, a = big ? 10 * (1 + rnd(4)) : 2 + rnd(9), b = big ? 5 + rnd(16) : 2 + rnd(9), s = a + b;
+      if (seen[s]) continue; seen[s] = 1;
+      out.push({ key: `t${a}+${b}`, sum: 1, qde: `${num(a)} + ${num(b)} = ?`, qtr: `${a} + ${b} = ?`, de: num(s), tr: String(s), say: `${num(a)} plus ${num(b)} ist ${num(s)}`,
+        wrong: near(s, 1, 99).map(x => [num(x), String(x)]) });
+    }
+    return out;
+  }
+};
+/* Sınav: konular sırayla dolaşılır, böylece her konudan yakın sayıda soru gelir */
+const build = n => {
+  const pools = shuffle(Object.keys(makers)).map(k => k === 'cumle' ? makers[k]() : shuffle(makers[k]()));
+  const list = [];
+  for (let i = 0; list.length < n - GAP - TALK - WRITE; i++) { const x = pools[i % pools.length].shift(); if (x) list.push(x); }
+  return shuffle([...shuffle(list).map((x, i) => face(x, i % 2 ? 'de' : 'tr')), ...shuffle(GAPS).slice(0, GAP).map(x => face(x, 'de')), ...shuffle(TALKS).slice(0, TALK).map(x => face(x, 'de')),
+    ...shuffle(SPELL.filter(x => !list.some(o => o.de === x.de))).slice(0, WRITE).map(x => face(x, 'tr'))]);
+};
+/* side: sorunun gösterildiği dil */
+const face = (x, side) => {
+  if (x.spell) return { x, side, right: x.de, opts: shuffle([x.de, ...x.w]), text: x.tr, ask: 'Almancası hangisinde doğru yazılmış?' };
+  if (x.talk) return { x, side, right: x.a, text: x.q, ask: 'Buna hangi cevap verilir?',
+    opts: shuffle([x.a, ...shuffle(TALKS.filter(o => !o.tags.some(t => x.tags.includes(t)))).slice(0, 4).map(o => o.a)]) };
+  if (x.gap) return { x, side, right: x.a, opts: shuffle([x.a, ...x.w]), text: x.q, ask: 'Boşluğa hangisi gelir?', hint: x.tr };
+  const de = side === 'de', a = de ? 1 : 0, right = de ? x.tr : x.de;
+  const opts = shuffle([right, ...x.wrong.map(w => w[a])]);
+  return { x, side, right, opts, text: x.sum ? (de ? x.qde : x.qtr) : (de ? x.de : x.tr),
+    ask: x.sum ? (de ? 'Sonuç kaç?' : 'Sonucun Almancası hangisi?') : (de ? 'Türkçesi hangisi?' : 'Almancası hangisi?') };
+};
+
+/* ---------- Oyun ---------- */
+const $ = id => document.getElementById(id), COUNT = 20, PTS = 5;
+let S = { view: 'home' };
+const store = { get: () => { try { return JSON.parse(localStorage.getItem('almanca-best-100')) } catch { return null } }, set: v => { try { localStorage.setItem('almanca-best-100', JSON.stringify(v)) } catch {} } };
+
+const show = v => { S.view = v; for (const k of ['home', 'q', 'end']) $(k).hidden = k !== v; };
+const car = f => { const c = $('car'); c.style.left = `calc(12px + (100% - ${c.offsetWidth + 24}px) * ${f})`; c.classList.remove('moving'); void c.offsetWidth; if (f) c.classList.add('moving'); };
+const right = () => S.ans.filter((a, i) => a === S.qs[i].right).length;
+
+const home = () => { show('home'); const b = store.get(); $('best').textContent = b ? `En iyi puanın: ${b}.` : ''; car(0); };
+const begin = (qs, practice) => { S = { ...S, qs, practice, i: 0, ans: [] }; ask(); };
+const fresh = () => {
+  begin(build(COUNT), false);
+};
+const ask = () => {
+  show('q');
+  const q = S.qs[S.i], done = S.ans[S.i];
+  $('no').textContent = `Soru ${S.i + 1} / ${S.qs.length}`;
+  $('pts').textContent = S.practice ? 'Tekrar turu, puansız' : `${right() * PTS} puan`;
+  $('ask').textContent = q.ask; $('word').textContent = q.text; $('word').lang = q.side; $('hint').textContent = q.hint || ''; $('hint').hidden = !q.hint;
+  $('opts').replaceChildren(...q.opts.map((o, i) => {
+    const b = document.createElement('button'), k = document.createElement('i'), t = document.createElement('span');
+    b.className = 'blue'; k.textContent = 'ABCDE'[i]; t.textContent = o; t.lang = q.side === 'de' && !q.x.gap && !q.x.talk ? 'tr' : 'de'; b.append(k, t);
+    if (done !== undefined) { b.disabled = true; const ok = o === q.right; b.classList.add(ok ? 'ok' : o === done ? 'no' : 'dim'); if (ok) t.append(' ✓'); else if (o === done) t.append(' ✕'); }
+    else b.onclick = () => answer(o);
+    return b;
+  }));
+  const m = $('msg'); m.textContent = '';
+  if (done !== undefined) {
+    const h = document.createElement('b'), ok = done === q.right;
+    h.textContent = ok ? (S.practice ? 'Richtig! Doğru.' : `Richtig! +${PTS} puan`) : 'Falsch! Yanlış.';
+    m.append(h, q.x.sum ? `${q.x.qde.replace('?', q.x.de)} (${q.x.tr})` : `${q.x.de} = ${q.x.tr}`);
+  }
+  $('next').hidden = done === undefined; $('next').textContent = S.i + 1 < S.qs.length ? 'Devam' : 'Sonucu gör';
+  $('say').hidden = done === undefined || !voice();
+  car((S.i + (done === undefined ? 0 : 1)) / S.qs.length);
+};
+const answer = o => { if (S.ans[S.i] !== undefined) return; S.ans[S.i] = o; beep(o === S.qs[S.i].right); ask(); $('next').focus({ preventScroll: true }); $('next').scrollIntoView({ block: 'nearest' }); };
+const next = () => { if (S.i + 1 < S.qs.length) { S.i++; ask(); scrollTo(0, 0); $('word').focus({ preventScroll: true }); } else finish(true); };
+const finish = save => {
+  show('end'); scrollTo(0, 0);
+  const r = right(), n = S.qs.length, p = r * PTS, bad = S.qs.filter((q, i) => S.ans[i] !== q.right), f = r / n;
+  const g = f * 20; // 0-5, 6-10, 11-15, 16-20 doğru
+  $('verdict').textContent = g > 15 ? 'Perfekt! Ausgezeichnet!' : g > 10 ? 'Super! Du bist toll!' : g > 5 ? 'Gut! Weiter so!' : 'Du musst noch üben!';
+  $('score').textContent = S.practice ? `${r} / ${n}` : p;
+  $('sum').textContent = S.practice ? 'Tekrar turunda doğru sayısı' : `100 üzerinden. ${r} doğru, ${n - r} yanlış`;
+  if (save && !S.practice && p > (store.get() || 0)) store.set(p);
+  $('retry').hidden = $('rev').hidden = !bad.length;
+  $('rev').querySelector('ul').replaceChildren(...bad.map(q => {
+    const li = document.createElement('li'), a = document.createElement('b'), b = document.createElement('span'), s = document.createElement('small');
+    a.textContent = q.x.sum ? q.x.qde.replace('?', q.x.de) : q.x.de; a.lang = 'de'; b.textContent = q.x.sum ? q.x.qtr.replace('?', q.x.tr) : q.x.tr;
+    s.textContent = `Senin cevabın: ${S.ans[S.qs.indexOf(q)]}`; li.append(a, b, s); return li;
+  }));
+  car(1); $('verdict').focus({ preventScroll: true });
+};
+/* Doğru: yükselen iki nota. Yanlış: alçalan iki kalın nota. */
+let AC, sound = true; try { sound = localStorage.getItem('almanca-ses') !== '0' } catch {}
+const beep = ok => {
+  if (!sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume();
+    (ok ? [[659, 0, .16], [988, .11, .38]] : [[247, 0, .2], [175, .16, .42]]).forEach(([f, at, len]) => {
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + .02 + at;
+      o.type = ok ? 'sine' : 'triangle'; o.frequency.value = f; o.connect(g); g.connect(AC.destination);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(ok ? .3 : .4, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.start(t); o.stop(t + len + .02);
+    });
+  } catch {}
+};
+const sndText = () => $('snd').textContent = sound ? 'Sesi kapat' : 'Sesi aç';
+sndText();
+$('snd').onclick = () => { sound = !sound; sndText(); try { localStorage.setItem('almanca-ses', sound ? '1' : '0') } catch {} if (sound) beep(true); };
+const voice = () => { try { return speechSynthesis.getVoices().find(v => /^de/i.test(v.lang)) } catch { return null } };
+voice();
+$('say').onclick = () => { const x = S.qs[S.i].x, u = new SpeechSynthesisUtterance(x.say || x.de); u.voice = voice(); u.lang = 'de-DE'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+$('start').onclick = $('again').onclick = fresh; $('next').onclick = next; $('quit').onclick = $('toHome').onclick = home;
+$('retry').onclick = () => begin(shuffle(S.qs.filter((q, i) => S.ans[i] !== q.right)).map(q => face(q.x, q.side)), true);
+addEventListener('keydown', e => { if (S.view !== 'q' || e.ctrlKey || e.metaKey || e.altKey || e.key.length > 1) return; const i = Math.max('12345'.indexOf(e.key), 'abcde'.indexOf(e.key.toLowerCase())); if (i >= 0) $('opts').children[i]?.click(); });
+
+window.claude?.hot?.snapshot?.(() => S);
+const boot = d => {
+  if (d?.view && (d.view === 'home' || d.practice || d.qs?.length === COUNT)) { S = d; }
+  if (S.view === 'q') ask(); else if (S.view === 'end') finish(false); else home();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+}
+</script></body></html>
